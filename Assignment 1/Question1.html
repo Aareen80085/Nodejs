@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    Insane Shit
+</body>
+
+</html>
+<script>
+
+    function finalSelectionCheck(codingAverage, technicalAverage, cutoff) {
+
+        function codingScoreCheck(marks, cutoff) {
+            return new Promise((res, rej) => {
+                const avg = marks.reduce((total, num) => total + num) / marks.length
+                if (avg >= cutoff) {
+                    res("Average is greater than cutoff: " + avg)
+                } else {
+                    rej("Sorry, you have not cleared the Coding Assessment. Your Score is: " + avg)
+                }
+            }, 2000)
+        }
+        codingScoreCheck([80, 30, 75, 10, 85], 60).then(value => console.log(value))
+            .catch(error => console.log(error))
+
+        function TechnicalInterviewCheck(marks, cutoff) {
+            return new Promise((res, rej) => {
+                const avg = marks.reduce((total, num) => total + num) / marks.length
+                if (avg >= cutoff) {
+                    res("Average is greater than cutoff: " + avg)
+                } else {
+                    rej("Sorry, you have not cleared the Technical Interview. Your Score is: " + avg)
+                }
+            }, 4000)
+        }
+        TechnicalInterviewCheck([80, 30, 75, 10, 85], 60).then(value => console.log(value))
+            .catch(error => console.log(error))
+
+        return new Promise((res, rej) => {
+            const avg = (codingAverage + technicalAverage) / 2
+            if (avg >= cutoff) {
+                res("Average is greater than cutoff: " + avg)
+            } else {
+                rej("Sorry, you have not cleared the final selection cutoff.")
+            }
+        }, 6000)
+    }
+    finalSelectionCheck().then(value => console.log(value))
+        .catch(error => console.log(error))
+</script>

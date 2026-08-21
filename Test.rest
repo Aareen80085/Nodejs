@@ -1,0 +1,33 @@
+//HTTP REQUEST METHODS
+
+GET https://jsonplaceholder.typicode.com/posts
+
+###        
+POST https://jsonplaceholder.typicode.com/posts
+Content-Type: application/json
+
+{
+    "userId": 10,
+    "title": "ITM",
+    "body": "India's worst BTECH CSE"
+  }
+
+###
+
+PATCH https://jsonplaceholder.typicode.com/posts/5
+Content-Type: application/json
+
+{
+    "id": 5,
+    "title": "Bomboclatt"
+}   
+
+###
+PUT https://jsonplaceholder.typicode.com/posts/4
+Content-Type: application/json
+
+{
+    "ROLL NO": 2,
+    "NAME": "Ass",
+    "INFO": "repudianda=P veniam quaerat sunt sed\nalias aut fugiat sit autem sed est\nvoluptatem omnis possimus esse voluptatibus quis\nest aut tenetur dolor neque"
+}

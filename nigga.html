@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>fetch api</h1>
+    <button id="btn">fetch</button>
+</body>
+
+</html>
+<script>
+    // let students = [
+    //     {name:"A", marks:80},
+    //     {name:"B", marks:40},
+    //     {name:"C", marks:90},
+    //     {name:"D", marks:70},
+    //     {name:"E", marks:50},
+    //     {name:"F", marks:76},
+    //     {name:"G", marks:30}
+    // ];
+    // let x = students.filter((students)=>{
+    //     return students.marks>50;
+    // })
+    // console.log(x)
+
+    // const new Promise((resolve, reject) => {
+    //     let isSuccess = false;
+    //     if{
+    //         resolve
+    //     }
+    // })
+
+    const api = fetch('https://jsonplaceholder.typicode.com/posts')
+
+    async function apiCall() {
+        let x = await api;
+        const data = await x.json()
+        console.log(data);
+    }
+    document.getElementById("btn").addEventListener("click", apiCall)
+
+
+</script>
